@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "ISS — Интеллектуальные Системы Безопасности",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "build": "npm install --prefix client && npm run build --prefix client && npm install --prefix server",
