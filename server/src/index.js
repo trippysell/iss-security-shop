@@ -119,9 +119,30 @@ app.use((err, req, res, next) => {
 // ──────────────────────────────────────────────────────
 // ЗАПУСК
 // ──────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`🚀 Сервер запущен: http://localhost:${PORT}`)
-  console.log(`   Режим: ${process.env.NODE_ENV}`)
-  // Планировщик стартует ПОСЛЕ того как сервер поднялся
-  startScheduler()
-})
+// Запускаем миграцию, потом стартуем сервер
+async function start() {
+  try {
+    await dbQuery(`
+      CREATE TABLE IF NOT EXISTS contacts (
+        id         SERIAL PRIMARY KEY,
+        full_name  VARCHAR(255) NOT NULL,
+        phone      VARCHAR(20)  NOT NULL,
+        email      VARCHAR(255) NOT NULL,
+        source     VARCHAR(255),
+        created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+      )
+    `)
+    await dbQuery(`ALTER TABLE contacts ADD COLUMN IF NOT EXISTS source VARCHAR(255)`)
+    console.log('✅ Таблица contacts готова')
+  } catch (err) {
+    console.error('⚠️ Миграция не выполнена:', err.message)
+  }
+
+  app.listen(PORT, () => {
+    console.log(`🚀 Сервер запущен: http://localhost:${PORT}`)
+    console.log(`   Режим: ${process.env.NODE_ENV}`)
+    startScheduler()
+  })
+}
+
+start()
