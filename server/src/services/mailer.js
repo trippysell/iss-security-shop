@@ -1,37 +1,17 @@
-// mailer.js — сервис отправки email через nodemailer.
-//
-// Читает настройки из переменных окружения (.env):
-//   MAIL_HOST     — SMTP-сервер  (smtp.mail.ru / smtp.gmail.com / smtp.yandex.ru)
-//   MAIL_PORT     — порт          (465 для SSL, 587 для TLS)
-//   MAIL_USER     — логин (адрес отправителя)
-//   MAIL_PASS     — пароль приложения (НЕ основной пароль от почты!)
-//   MAIL_TO       — адрес получателя (администратор)
+// mailer.js — отправка email через Resend (HTTP API, работает на Railway)
+import { Resend } from 'resend'
 
-import nodemailer from 'nodemailer'
+const resend = new Resend(process.env.RESEND_API_KEY)
+const FROM   = 'onboarding@resend.dev'
+const TO     = process.env.MAIL_TO
 
-// Создаём транспорт один раз при загрузке модуля — переиспользуем для всех писем
-const transporter = nodemailer.createTransport({
-  host:   process.env.MAIL_HOST,
-  port:   parseInt(process.env.MAIL_PORT) || 465,
-  secure: (parseInt(process.env.MAIL_PORT) || 465) === 465, // true для 465, false для 587
-  family: 4, // принудительно IPv4 (Railway не поддерживает IPv6)
-  auth: {
-    user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS,
-  },
-})
-
-/**
- * @param {Array} contacts — массив строк из таблицы contacts
- * @param {string} dateLabel — строка вида "07.05.2026" для темы письма
- */
 export async function sendDailyDigest(contacts, dateLabel) {
   const count = contacts.length
 
   if (count === 0) {
-    await transporter.sendMail({
-      from:    `"Сайт безопасности" <${process.env.MAIL_USER}>`,
-      to:      process.env.MAIL_TO,
+    await resend.emails.send({
+      from:    FROM,
+      to:      TO,
       subject: `Заявки за ${dateLabel} — нет новых заявок`,
       text:    `За ${dateLabel} новых заявок не поступало.`,
     })
@@ -39,7 +19,6 @@ export async function sendDailyDigest(contacts, dateLabel) {
     return
   }
 
-  // ── Формируем HTML-тело письма ──
   const rows = contacts.map((c, i) => `
     <tr style="background:${i % 2 === 0 ? '#ffffff' : '#f9f9f9'}">
       <td style="padding:10px 14px;border-bottom:1px solid #eee;">${i + 1}</td>
@@ -54,14 +33,10 @@ export async function sendDailyDigest(contacts, dateLabel) {
   `).join('')
 
   const html = `
-    <!DOCTYPE html>
-    <html lang="ru">
-    <head><meta charset="utf-8"></head>
+    <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"></head>
     <body style="font-family:Arial,sans-serif;color:#222;max-width:800px;margin:0 auto;padding:24px">
-
       <h2 style="margin:0 0 4px;color:#0000FE;">Заявки за ${dateLabel}</h2>
-      <p style="margin:0 0 24px;color:#888;">Всего поступило: <strong>${count}</strong></p>
-
+      <p style="margin:0 0 24px;color:#888;">Всего: <strong>${count}</strong></p>
       <table style="width:100%;border-collapse:collapse;font-size:15px;">
         <thead>
           <tr style="background:#0000FE;color:#fff;">
@@ -75,53 +50,37 @@ export async function sendDailyDigest(contacts, dateLabel) {
         </thead>
         <tbody>${rows}</tbody>
       </table>
-
       <p style="margin:24px 0 0;font-size:13px;color:#aaa;">
-        Письмо сформировано автоматически — ${new Date().toLocaleString('ru-RU')}
+        Сформировано автоматически — ${new Date().toLocaleString('ru-RU')}
       </p>
-
-    </body>
-    </html>
+    </body></html>
   `
 
-  // ── Текстовая версия (для почтовых клиентов без HTML) ──
   const text = contacts.map((c, i) =>
-    `${i + 1}. ${c.full_name} | ${c.phone} | ${c.email || '—'} | ${c.source || '—'} | ` +
-    new Date(c.created_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+    `${i + 1}. ${c.full_name} | ${c.phone} | ${c.email || '—'} | ${c.source || '—'}`
   ).join('\n')
 
-  await transporter.sendMail({
-    from:    `"Сайт безопасности" <${process.env.MAIL_USER}>`,
-    to:      process.env.MAIL_TO,
+  await resend.emails.send({
+    from:    FROM,
+    to:      TO,
     subject: `Заявки за ${dateLabel} (${count} шт.)`,
     text:    `Заявки за ${dateLabel}:\n\n${text}`,
     html,
   })
 
-  console.log(`📧 Дайджест за ${dateLabel}: отправлено ${count} заявок → ${process.env.MAIL_TO}`)
+  console.log(`📧 Дайджест за ${dateLabel}: ${count} заявок → ${TO}`)
 }
 
-/**
- * Мгновенное уведомление — отправляется сразу при новой заявке.
- * @param {Object} contact — { id, full_name, phone, email, created_at }
- */
 export async function sendNewContactNotification(contact) {
   const time = new Date(contact.created_at).toLocaleString('ru-RU', {
-    day:    '2-digit',
-    month:  '2-digit',
-    year:   'numeric',
-    hour:   '2-digit',
-    minute: '2-digit',
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
   })
 
   const html = `
-    <!DOCTYPE html>
-    <html lang="ru">
-    <head><meta charset="utf-8"></head>
+    <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"></head>
     <body style="font-family:Arial,sans-serif;color:#222;max-width:600px;margin:0 auto;padding:24px">
-
       <h2 style="margin:0 0 20px;color:#0000FE;">🔔 Новая заявка с сайта</h2>
-
       <table style="width:100%;border-collapse:collapse;font-size:16px;">
         <tr>
           <td style="padding:12px 16px;background:#f5f5f5;font-weight:700;width:140px;border-bottom:1px solid #eee;">Имя</td>
@@ -148,22 +107,17 @@ export async function sendNewContactNotification(contact) {
           <td style="padding:12px 16px;">${time}</td>
         </tr>
       </table>
-
-      <p style="margin:20px 0 0;font-size:13px;color:#aaa;">
-        Заявка #${contact.id} — получена автоматически с сайта
-      </p>
-
-    </body>
-    </html>
+      <p style="margin:20px 0 0;font-size:13px;color:#aaa;">Заявка #${contact.id}</p>
+    </body></html>
   `
 
-  await transporter.sendMail({
-    from:    `"Сайт безопасности" <${process.env.MAIL_USER}>`,
-    to:      process.env.MAIL_TO,
+  await resend.emails.send({
+    from:    FROM,
+    to:      TO,
     subject: `🔔 Новая заявка — ${contact.full_name}`,
-    text:    `Новая заявка с сайта:\n\nИмя: ${contact.full_name}\nТелефон: ${contact.phone}\nEmail: ${contact.email || '—'}\nИсточник: ${contact.source || '—'}\nВремя: ${time}`,
+    text:    `Новая заявка:\n\nИмя: ${contact.full_name}\nТелефон: ${contact.phone}\nEmail: ${contact.email || '—'}\nИсточник: ${contact.source || '—'}\nВремя: ${time}`,
     html,
   })
 
-  console.log(`🔔 Уведомление о заявке #${contact.id} отправлено → ${process.env.MAIL_TO}`)
+  console.log(`🔔 Уведомление о заявке #${contact.id} отправлено → ${TO}`)
 }
