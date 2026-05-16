@@ -1,0 +1,100 @@
+
+@font-face {
+  font-family: 'Zapus Sans';
+  src: url('/fonts/ZapusSans-Regular.woff2') format('woff2'),
+       url('/fonts/ZapusSans-Regular.woff')  format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* показать системный шрифт пока загружается кастомный */
+}
+
+/* Zapus Sans — полужирный */
+@font-face {
+  font-family: 'Zapus Sans';
+  src: url('/fonts/ZapusSans-Medium.woff2') format('woff2'),
+       url('/fonts/ZapusSans-Medium.woff')  format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zapus Sans — жирный */
+@font-face {
+  font-family: 'Zapus Sans';
+  src: url('/fonts/ZapusSans-Bold.woff2') format('woff2'),
+       url('/fonts/ZapusSans-Bold.woff')  format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Jost — обычный */
+@font-face {
+  font-family: 'Jost Sans';
+  src: url('/fonts/Jost-Regular.woff2') format('woff2'),
+       url('/fonts/Jost-Regular.woff')  format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+/* Сбрасываем браузерные стили по умолчанию */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* CSS-переменные — цвета и отступы всего сайта */
+:root {
+  --color-primary: black;      /* тёмно-синий — основной цвет */
+  --color-accent: #0000FE;       /* синий — акцент, кнопки */
+  --color-accent-hover: #1447c0;
+  --color-bg: #f8f9fa;           /* светлый фон */
+  --color-bg-card: #ffffff;
+  --color-text: #212529;
+  --color-text-muted: #000000;
+  --color-border: #dee2e6;
+  --color-border-cta: #000000;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+
+  /* Основной шрифт — Zapus Sans (если файлы подключены), иначе Jost */
+  --font-main: 'Zapus Sans', 'Jost Sans', system-ui, sans-serif;
+  --font-secondary: 'Jost Sans', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Предотвращаем горизонтальный скролл на мобиле */
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

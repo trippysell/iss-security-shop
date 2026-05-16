@@ -1,0 +1,136 @@
+/* ══════════════════════════════════════════════════════
+   СЕКЦИЯ ЦЕННОСТЕЙ
+   padding: 0 100px 90px (сверху нет — идёт после блока Миссии)
+   ══════════════════════════════════════════════════════ */
+.section {
+  padding: 0 100px 90px;
+  background: #fff;
+}
+
+/* Заголовок секции */
+.heading {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 80px;
+}
+
+/* Список из трёх блоков, 90px между ними */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+}
+
+/* ══════════════════════════════════════════════════════
+   ОДИН БЛОК — два столбца 50/50
+   ══════════════════════════════════════════════════════ */
+.item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── ФОТО-ЗАГЛУШКА ── */
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #717171;
+}
+
+/* ── ТЕКСТОВАЯ КОЛОНКА ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  /* Цифра вверху, потом заголовок, потом текст */
+}
+
+/* Большая синяя цифра — декоративная, над заголовком */
+.num {
+  display: block;
+  font-size: 160px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: var(--color-accent);   /* #0000FE */
+  line-height: 0.85;            /* плотно прижата к заголовку снизу */
+  margin-bottom: 16px;
+  user-select: none;
+}
+
+/* Заголовок блока */
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+/* Описание */
+.desc {
+  font-size: 24px;
+  font-family: var(--font-secondary);
+  color: #000;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════════════
+   ПЛАНШЕТ
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .section {
+    padding: 0 40px 60px;
+  }
+
+  .heading {
+    font-size: 40px;
+    margin-bottom: 56px;
+  }
+
+  .list {
+    gap: 60px;
+  }
+
+  /* Одна колонка: фото сверху, текст снизу */
+  .item {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* На мобиле reversed — текст всё равно идёт ПОСЛЕ фото */
+  .item > .content:first-child {
+    order: 2;
+  }
+  .item > .photo:last-child {
+    order: 1;
+  }
+
+  .num {
+    font-size: 100px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .section {
+    padding: 0 20px 40px;
+  }
+
+  .heading {
+    font-size: 32px;
+  }
+
+  .num {
+    font-size: 80px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

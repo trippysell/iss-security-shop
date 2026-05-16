@@ -1,0 +1,153 @@
+/* ══════════════════════════════════════════════════════
+   СТРАНИЦА СЕРТИФИКАТОВ
+   padding: 90px сверху, 100px по бокам, 90px снизу
+   ══════════════════════════════════════════════════════ */
+.section {
+  padding: 90px 100px;
+  background: #fff;
+}
+
+/* Заголовок страницы: Zapus Sans 52px 700 */
+.heading {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 16px;
+}
+
+/* Подзаголовок: Jost 18px */
+.sub {
+  text-align: center;
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  color: #555;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 64px;
+}
+
+/* ══════════════════════════════════════════════════════
+   СЕТКА: 3 колонки, 20px горизонт / 48px вертикаль
+   ══════════════════════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  row-gap: 48px;
+}
+
+/* ── КАРТОЧКА ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Обёртка фото — синяя обводка как везде на сайте */
+.imgWrap {
+  border: 1.5px solid #0000FE;
+  margin-bottom: 20px;
+}
+
+/* Серый прямоугольник — заглушка под фото сертификата.
+   aspect-ratio 3/4 — портретный формат (как настоящий сертификат А4) */
+.img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #c4c4c4;
+  display: block;
+}
+
+/* Информационный блок под фото */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+/* Название сертификата: Zapus Sans 24px bold */
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.2;
+}
+
+/* Строка: кем выдан + год */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Кем выдан: Jost 14px приглушённый */
+.issuer {
+  font-size: 14px;
+  font-family: var(--font-secondary);
+  color: #888;
+  line-height: 1.4;
+  flex: 1;
+}
+
+/* Год: Zapus Sans 16px синий, не переносится */
+.year {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* Описание: Jost 16px */
+.desc {
+  font-size: 16px;
+  font-family: var(--font-secondary);
+  color: #333;
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════════════════
+   ПЛАНШЕТ — 2 колонки
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .section {
+    padding: 60px 60px;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 60px 40px;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ — 1 колонка
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 560px) {
+  .section {
+    padding: 40px 20px;
+  }
+
+  .heading {
+    font-size: 32px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

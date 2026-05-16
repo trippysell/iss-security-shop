@@ -1,0 +1,275 @@
+/* ══════════════════════════════════════════════════════
+   СЕКЦИЯ: padding 100px л/п, 90px сверху, 40px снизу
+   ══════════════════════════════════════════════════════ */
+.section {
+  padding: 90px 100px 40px;
+  background: #fff;
+}
+
+/* Ссылка "← Вернуться в каталог" */
+.backLink {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-size: 16px;
+  font-family: var(--font-secondary);
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.backLink:hover {
+  opacity: 0.7;
+}
+
+/* Два столбца: левый (фото) + правый (инфо + форма) */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;   /* верхний край обеих колонок выровнен */
+}
+
+/* ══════════════════════════════════════════════════════
+   ЛЕВАЯ КОЛОНКА — галерея
+   ══════════════════════════════════════════════════════ */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;   /* фото "прилипает" при скролле правой колонки */
+  top: 90px;
+}
+
+/* Главное большое фото */
+.mainPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #c4c4c4;
+  border: 1.5px solid #0000FE;
+  display: block;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+
+/* Ряд миниатюр */
+.thumbs {
+  display: flex;
+  gap: 12px;
+}
+
+/* Одна миниатюра — квадрат, синяя обводка */
+.thumb {
+  flex: 1;
+  aspect-ratio: 1 / 1;
+  background: #c4c4c4;
+  border: 1.5px solid #0000FE;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.thumb:hover {
+  opacity: 0.75;
+}
+
+/* Активная миниатюра — более толстая рамка */
+.thumbActive {
+  border-width: 3px;
+}
+
+/* Фото внутри миниатюры */
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #f5f5f5;
+}
+
+/* ══════════════════════════════════════════════════════
+   ПРАВАЯ КОЛОНКА — информация
+   ══════════════════════════════════════════════════════ */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Название товара: Zapus Sans 32px bold */
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.2;
+}
+
+/* Вместо ценника: Zapus Sans 32px weight 400 */
+.contactHint {
+  font-size: 32px;
+  font-weight: 400;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.3;
+}
+
+/* Блок описания */
+.descBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Заголовок "Информация" */
+.descHeading {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 4px;
+}
+
+/* Абзацы описания: Jost 18px */
+.desc {
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  color: #000;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════════════
+   ФОРМА ЗАЯВКИ
+   ══════════════════════════════════════════════════════ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Обёртка одного поля (input + сообщение об ошибке) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Поля ввода — pill-форма */
+.input,
+.inputError {
+  padding: 13px 22px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  font-size: 16px;
+  font-family: var(--font-secondary);
+  outline: none;
+  width: 100%;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.inputError {
+  border-color: #e94560;
+}
+
+/* Текст ошибки под полем */
+.fieldError {
+  font-size: 0.75rem;
+  font-family: var(--font-secondary);
+  color: #e94560;
+  padding-left: 14px;
+}
+
+/* Чекбокс согласия */
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-secondary);
+  color: #555;
+  cursor: pointer;
+  padding-left: 4px;
+}
+
+.checkboxLabel input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Кнопка отправки — pill, синяя, на всю ширину */
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Сообщение об успехе */
+.success {
+  font-size: 0.95rem;
+  font-family: var(--font-secondary);
+  color: #2a9d5c;
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+/* ══════════════════════════════════════════════════════
+   ПЛАНШЕТ — одна колонка
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .section {
+    padding: 60px 40px 40px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .gallery {
+    position: static;  /* убираем sticky на мобиле */
+  }
+
+  .contactHint {
+    font-size: 24px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .section {
+    padding: 40px 20px 32px;
+  }
+
+  .title,
+  .contactHint {
+    font-size: 22px;
+  }
+}

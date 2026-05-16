@@ -1,0 +1,128 @@
+.section {
+  padding: 80px 100px;
+  background: #fff;
+}
+
+.heading {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 48px;
+}
+
+/* 4 колонки, отступ между ними 20px */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Карточка */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── ОБЁРТКА ФОТО — обрезает изображение при scale ── */
+.imgWrap {
+  overflow: hidden;   /* scale не вылезает за границы */
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+/* Фото направления (или серая заглушка) */
+.img {
+  width: 100%;
+  height: 100%;
+  background: #717171;
+  display: block;
+  object-fit: cover;      /* реальное фото заполняет блок без растяжения */
+  transition: transform 0.35s ease;   /* плавное увеличение */
+}
+
+/* При наведении на карточку — фото слегка увеличивается */
+.card:hover .img {
+  transform: scale(1.06);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.2;
+}
+
+.desc {
+  font-size: 14px;
+  font-family: var(--font-secondary);
+  color: #000;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Кнопка — pill-форма, полная ширина */
+.btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 14px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 20px;
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  transition: background 0.2s;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Планшет 768–1024px — 3 колонки */
+@media (max-width: 1024px) {
+  .section {
+    padding: 70px 60px;
+  }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .heading {
+    font-size: 36px;
+  }
+}
+
+/* Малый планшет 520–768px — 2 колонки, показываем бургер */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 40px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Мобильный < 520px — 1 колонка */
+@media (max-width: 520px) {
+  .section {
+    padding: 40px 20px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    font-size: 28px;
+  }
+  .title {
+    font-size: 22px;
+  }
+}

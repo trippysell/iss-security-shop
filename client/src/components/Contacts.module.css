@@ -1,0 +1,303 @@
+/* ══════════════════════════════════════════════════════
+   СТРАНИЦА КОНТАКТОВ
+   padding: 90px сверху, 100px по бокам, 80px снизу
+   ══════════════════════════════════════════════════════ */
+.page {
+  padding: 90px 100px 80px;
+  background: #fff;
+}
+
+/* ── ВЕРХНИЙ БЛОК: заголовок + слоган ── */
+.top {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* Заголовок: Zapus Sans 52px 700 */
+.heading {
+  font-size: 52px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 20px;
+}
+
+/* Слоган под заголовком: Jost 20px */
+.slogan {
+  font-size: 20px;
+  font-family: var(--font-secondary);
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════════════
+   ОСНОВНОЙ БЛОК: два столбца (карта + инфо)
+   ══════════════════════════════════════════════════════ */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 50% / 50% */
+  gap: 60px;
+  align-items: start;
+}
+
+/* ── КАРТА ── */
+.mapWrap {
+  /* sticky: карта "прилипает" пока скроллим правую колонку */
+  position: sticky;
+  top: 80px;
+  border: 1.5px solid #0000FE;
+  overflow: hidden;
+}
+
+/* iframe — занимает всю ширину, высота 560px */
+.map {
+  width: 100%;
+  height: 560px;
+  border: none;
+  display: block;
+}
+
+/* ── ПРАВАЯ КОЛОНКА ── */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   БЛОК КОНТАКТНОЙ ИНФОРМАЦИИ
+   ══════════════════════════════════════════════════════ */
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+/* Одна строка контакта: метка + значение(я) */
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Метка (Адрес / Телефон / Email / Режим работы) */
+.infoLabel {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+}
+
+/* Текстовое значение */
+.infoValue {
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Ссылка (телефон / email) */
+.infoLink {
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+  line-height: 1.5;
+}
+
+.infoLink:hover {
+  opacity: 0.7;
+}
+
+/* Горизонтальная линия-разделитель */
+.divider {
+  height: 1px;
+  background: #0000FE;
+  margin-bottom: 36px;
+}
+
+/* ══════════════════════════════════════════════════════
+   БЛОК ФОРМЫ
+   ══════════════════════════════════════════════════════ */
+.formBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Заголовок формы */
+.formHeading {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+}
+
+/* Подзаголовок формы */
+.formSub {
+  font-size: 16px;
+  font-family: var(--font-secondary);
+  color: #666;
+  margin-top: -8px;
+}
+
+/* Форма */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Обёртка одного поля */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Поля ввода */
+.input,
+.inputError {
+  padding: 13px 22px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  font-size: 16px;
+  font-family: var(--font-secondary);
+  outline: none;
+  width: 100%;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.inputError {
+  border-color: #e94560;
+}
+
+/* Ошибка под полем */
+.fieldError {
+  font-size: 0.75rem;
+  font-family: var(--font-secondary);
+  color: #e94560;
+  padding-left: 14px;
+}
+
+/* Чекбокс согласия */
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-secondary);
+  color: #555;
+  cursor: pointer;
+  padding-left: 4px;
+}
+
+.checkboxLabel input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Кнопка отправки */
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 18px;
+  font-family: var(--font-secondary);
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Успех */
+.success {
+  font-size: 0.95rem;
+  font-family: var(--font-secondary);
+  color: #2a9d5c;
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+/* ══════════════════════════════════════════════════════
+   ПЛАНШЕТ
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .heading {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 60px 40px 60px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .mapWrap {
+    position: static;
+  }
+
+  .map {
+    height: 400px;
+  }
+
+  .heading {
+    font-size: 36px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ < 520px
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 520px) {
+  .page {
+    padding: 40px 20px 40px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .slogan {
+    font-size: 16px;
+  }
+
+  .map {
+    height: 280px;
+  }
+
+  .infoLabel {
+    font-size: 18px;
+  }
+
+  .infoValue,
+  .infoLink {
+    font-size: 16px;
+  }
+}

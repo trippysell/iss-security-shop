@@ -1,0 +1,127 @@
+// Эта строка должна быть первой — она загружает переменные из .env
+import 'dotenv/config'
+
+import express         from 'express'
+import cookieParser    from 'cookie-parser'
+import cors            from 'cors'
+import helmet          from 'helmet'
+import nodemailer      from 'nodemailer'
+import path            from 'path'
+import { fileURLToPath } from 'url'
+
+import './db/pool.js'
+import { query as dbQuery }                          from './db/query.js'
+import contactsRoutes                                from './routes/contacts.js'
+import { startScheduler }                            from './services/scheduler.js'
+import { sendDailyDigest }                           from './services/mailer.js'
+
+const app  = express()
+const PORT = process.env.PORT || 3000
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname  = path.dirname(__filename)
+
+
+app.use(helmet())
+
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production'
+    ? true   // в продакшене фронт и бэк на одном домене — CORS не нужен
+    : 'http://localhost:5173',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type'],
+}))
+
+app.use(express.json())
+app.use(cookieParser())
+app.use('/uploads', express.static(path.join(__dirname, '../../uploads')))
+
+// ──────────────────────────────────────────────────────
+// РОУТЫ
+// ──────────────────────────────────────────────────────
+app.use('/api/contacts', contactsRoutes)
+
+// ── Диагностика SMTP: http://localhost:3000/api/mail-check ──
+app.get('/api/mail-check', async (req, res) => {
+  const info = {
+    MAIL_HOST: process.env.MAIL_HOST || '❌ не задан',
+    MAIL_PORT: process.env.MAIL_PORT || '❌ не задан',
+    MAIL_USER: process.env.MAIL_USER || '❌ не задан',
+    MAIL_PASS: process.env.MAIL_PASS
+      ? `✅ задан (${process.env.MAIL_PASS.length} символов)`
+      : '❌ не задан',
+    MAIL_TO: process.env.MAIL_TO || '❌ не задан',
+  }
+  try {
+    const t = nodemailer.createTransport({
+      host:   process.env.MAIL_HOST,
+      port:   parseInt(process.env.MAIL_PORT) || 465,
+      secure: (parseInt(process.env.MAIL_PORT) || 465) === 465,
+      auth:   { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
+    })
+    await t.verify()
+    res.json({ ok: true, message: 'SMTP подключён успешно ✅', config: info })
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message, config: info })
+  }
+})
+
+// ── Тестовый дайджест: http://localhost:3000/api/test-digest ──
+app.get('/api/test-digest', async (req, res) => {
+  try {
+    const result = await dbQuery(`
+      SELECT id, full_name, phone, email, created_at
+      FROM contacts
+      WHERE created_at >= CURRENT_DATE
+      ORDER BY created_at ASC
+    `)
+    const dateLabel = new Date().toLocaleDateString('ru-RU', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+    })
+    await sendDailyDigest(result.rows, dateLabel)
+    res.json({ ok: true, sent: result.rows.length, to: process.env.MAIL_TO })
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message })
+  }
+})
+
+// ── Проверка сервера ──
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Сервер работает', timestamp: new Date().toISOString() })
+})
+
+// ──────────────────────────────────────────────────────
+// ПРОДАКШЕН: раздаём собранный React
+// ──────────────────────────────────────────────────────
+if (process.env.NODE_ENV === 'production') {
+  const distPath = path.join(__dirname, '../../client/dist')
+  app.use(express.static(distPath))
+  // Все не-API маршруты → React Router
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'))
+  })
+}
+
+// ──────────────────────────────────────────────────────
+// ОБРАБОТКА ОШИБОК
+// ──────────────────────────────────────────────────────
+app.use((req, res) => {
+  res.status(404).json({ error: `Маршрут ${req.method} ${req.url} не найден` })
+})
+
+app.use((err, req, res, next) => {
+  console.error('Ошибка сервера:', err.stack)
+  const status = err.status || err.statusCode || 500
+  res.status(status).json({ error: err.message || 'Внутренняя ошибка сервера' })
+})
+
+// ──────────────────────────────────────────────────────
+// ЗАПУСК
+// ──────────────────────────────────────────────────────
+app.listen(PORT, () => {
+  console.log(`🚀 Сервер запущен: http://localhost:${PORT}`)
+  console.log(`   Режим: ${process.env.NODE_ENV}`)
+  // Планировщик стартует ПОСЛЕ того как сервер поднялся
+  startScheduler()
+})
