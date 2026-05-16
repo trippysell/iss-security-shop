@@ -22,7 +22,19 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname  = path.dirname(__filename)
 
 
-app.use(helmet())
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc:  ["'self'"],
+      scriptSrc:   ["'self'", "'unsafe-inline'"],
+      styleSrc:    ["'self'", "'unsafe-inline'"],
+      imgSrc:      ["'self'", 'data:', 'https:', 'blob:'],
+      fontSrc:     ["'self'", 'data:'],
+      frameSrc:    ["'self'", 'https://yandex.ru', 'https://*.yandex.ru', 'https://*.yandex.net'],
+      connectSrc:  ["'self'"],
+    },
+  },
+}))
 
 app.use(cors({
   origin: process.env.NODE_ENV === 'production'
