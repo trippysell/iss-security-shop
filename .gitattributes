@@ -1,0 +1,10 @@
+# Бинарные файлы — не трогать переносы строк
+*.woff  binary
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.svg   binary

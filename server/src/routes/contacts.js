@@ -14,7 +14,7 @@ const validate = [
   body('phone')
     .trim()
     .notEmpty().withMessage('Телефон обязателен')
-    .matches(/^\+?[\d\s\-()]{7,20}$/).withMessage('Некорректный номер телефона'),
+    .isLength({ min: 7, max: 25 }).withMessage('Некорректный номер телефона'),
 
   body('email')
     .trim()
