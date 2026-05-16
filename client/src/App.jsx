@@ -1,8 +1,17 @@
 // App.jsx — маршрутизация сайта + анимация переходов между страницами.
 
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+
+// Прокручивает страницу в самый верх при каждом переходе
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
 import Header      from './components/Header'
 import Hero        from './components/Hero'
@@ -66,6 +75,7 @@ function App() {
   return (
     // mode="wait" — сначала уходит старая страница, потом появляется новая
     <AnimatePresence mode="wait">
+      <ScrollToTop />
       <Routes location={location} key={location.pathname}>
 
         <Route path="/" element={
