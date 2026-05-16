@@ -98,7 +98,7 @@ if (process.env.NODE_ENV === 'production') {
   const distPath = path.join(__dirname, '../../client/dist')
   app.use(express.static(distPath))
   // Все не-API маршруты → React Router
-  app.get('*', (req, res) => {
+  app.get('/{*path}', (req, res) => {
     res.sendFile(path.join(distPath, 'index.html'))
   })
 }
