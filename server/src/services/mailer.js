@@ -14,6 +14,7 @@ const transporter = nodemailer.createTransport({
   host:   process.env.MAIL_HOST,
   port:   parseInt(process.env.MAIL_PORT) || 465,
   secure: (parseInt(process.env.MAIL_PORT) || 465) === 465, // true для 465, false для 587
+  family: 4, // принудительно IPv4 (Railway не поддерживает IPv6)
   auth: {
     user: process.env.MAIL_USER,
     pass: process.env.MAIL_PASS,
