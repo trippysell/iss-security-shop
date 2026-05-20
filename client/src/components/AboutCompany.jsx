@@ -92,10 +92,16 @@ export default function AboutCompany() {
 
         <h2 className={styles.heading}>Достижения и сертификаты</h2>
 
-        {/* Три одинаковых серых прямоугольника — заглушки под сертификаты */}
+        {/* Три реальных фото сертификатов */}
         <div className={styles.certsGrid}>
-          {[1, 2, 3].map(i => (
-            <div key={i} className={styles.certPhoto} />
+          {[
+            { src: '/images/cert1.jpg', alt: 'Сертификат пожарной безопасности МЧС' },
+            { src: '/images/cert2.jpg', alt: 'Сертификат технических средств охраны МВД' },
+            { src: '/images/cert3.jpg', alt: 'ISO 9001:2015 — Менеджмент качества' },
+          ].map((cert, i) => (
+            <div key={i} className={styles.certPhotoWrap}>
+              <img src={cert.src} alt={cert.alt} className={styles.certPhoto} />
+            </div>
           ))}
         </div>
 

@@ -51,12 +51,12 @@
   margin-bottom: 20px;
 }
 
-/* Серый прямоугольник — заглушка под фото сертификата.
-   aspect-ratio 3/4 — портретный формат (как настоящий сертификат А4) */
+/* Фото сертификата — портретный формат А4, object-fit cover */
 .img {
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: #c4c4c4;
+  object-fit: cover;
+  object-position: top;
   display: block;
 }
 

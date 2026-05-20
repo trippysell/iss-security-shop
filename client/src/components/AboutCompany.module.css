@@ -91,12 +91,20 @@
   margin-bottom: 40px;
 }
 
-/* Серая заглушка под сертификат */
-.certPhoto {
+/* Обёртка сертификата с синей рамкой */
+.certPhotoWrap {
   border: 1.5px solid #0000FE;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #717171;
+  overflow: hidden;
+}
+
+/* Фото сертификата — портретный формат */
+.certPhoto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  display: block;
 }
 
 /* Обёртка для кнопки — центрирует её */
