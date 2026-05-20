@@ -34,7 +34,8 @@
   width: clamp(260px, 29.17vw, 560px);
   /* 640/1920*100 = 33.33vw */
   height: clamp(300px, 33.33vw, 640px);
-  background: #717171;
+  object-fit: cover;
+  object-position: center;
   z-index: 1;
 }
 
