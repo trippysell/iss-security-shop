@@ -7,17 +7,11 @@
 // Яндекс.Карта встраивается через <iframe> — без установки пакетов,
 // карта полностью интерактивна (можно двигать, зумить, выбирать места).
 
-import { useState } from 'react'
 import styles from './Contacts.module.css'
-import { formatPhone, phoneKeyDown } from '../utils/phoneMask'
-
-const EMPTY = { full_name: '', phone: '', email: '' }
+import { phoneKeyDown } from '../utils/phoneMask'
+import { useContactForm } from '../hooks/useContactForm'
 
 // Точные координаты: ХМАО-ЮГРА, г. Советский, ул. Югорская 19
-// (получены через геокодер OpenStreetMap / Nominatim)
-// ll  — центр карты: долгота,широта
-// pt  — маркер: долгота,широта,стиль  (pm2rdm = красная точка)
-// z   — зум 17 = уровень дома
 const MAP_URL =
   'https://yandex.ru/map-widget/v1/' +
   '?ll=63.5473982%2C61.3870277' +
@@ -27,52 +21,8 @@ const MAP_URL =
   '&lang=ru_RU'
 
 export default function Contacts() {
-  const [form,    setForm]    = useState(EMPTY)
-  const [consent, setConsent] = useState(false)
-  const [errors,  setErrors]  = useState({})
-  const [status,  setStatus]  = useState(null)
-  const [loading, setLoading] = useState(false)
-
-  function handleChange(e) {
-    const { name, value } = e.target
-    const processed = name === 'phone' ? formatPhone(value) : value
-    setForm(prev => ({ ...prev, [name]: processed }))
-    setErrors(prev => ({ ...prev, [name]: undefined }))
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!consent) {
-      setErrors({ consent: 'Необходимо дать согласие на обработку данных' })
-      return
-    }
-    setLoading(true)
-    setStatus(null)
-    try {
-      const res  = await fetch('/api/contacts', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...form, source: 'Страница контактов' }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        const fieldErrors = {}
-        if (data.errors) {
-          data.errors.forEach(err => { fieldErrors[err.path] = err.msg })
-        }
-        setErrors(fieldErrors)
-        setStatus('error')
-        return
-      }
-      setForm(EMPTY)
-      setConsent(false)
-      setStatus('success')
-    } catch {
-      setErrors({ general: 'Не удалось отправить. Проверьте соединение с сервером.' })
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { form, consent, setConsent, errors, setErrors, status, loading, handleChange, handleSubmit } =
+    useContactForm('Страница контактов')
 
   return (
     <div className={styles.page} id="contact">
@@ -89,11 +39,7 @@ export default function Contacts() {
       {/* ── ОСНОВНОЙ БЛОК: карта + инфо + форма ── */}
       <div className={styles.layout}>
 
-        {/* ══════════════════════════════════════════
-            ЛЕВАЯ КОЛОНКА — Яндекс.Карта
-            iframe — полностью интерактивна:
-            можно двигать, зумить, кликать по местам
-            ══════════════════════════════════════════ */}
+        {/* ЛЕВАЯ КОЛОНКА — Яндекс.Карта */}
         <div className={styles.mapWrap}>
           <iframe
             src={MAP_URL}
@@ -105,12 +51,9 @@ export default function Contacts() {
           />
         </div>
 
-        {/* ══════════════════════════════════════════
-            ПРАВАЯ КОЛОНКА — контакты + форма
-            ══════════════════════════════════════════ */}
+        {/* ПРАВАЯ КОЛОНКА — контакты + форма */}
         <div className={styles.infoCol}>
 
-          {/* ── БЛОК КОНТАКТНОЙ ИНФОРМАЦИИ ── */}
           <div className={styles.infoBlock}>
 
             <div className={styles.infoItem}>
@@ -122,8 +65,8 @@ export default function Contacts() {
 
             <div className={styles.infoItem}>
               <span className={styles.infoLabel}>Телефон</span>
-              <a href="tel:+71231231212" className={styles.infoLink}>+7 346 753-16-73</a>
-              <a href="tel:+71231232233" className={styles.infoLink}>+7 922 936-77-77</a>
+              <a href="tel:+73467531673" className={styles.infoLink}>+7 346 753-16-73</a>
+              <a href="tel:+79229367777" className={styles.infoLink}>+7 922 936-77-77</a>
             </div>
 
             <div className={styles.infoItem}>
@@ -141,10 +84,8 @@ export default function Contacts() {
 
           </div>
 
-          {/* ── РАЗДЕЛИТЕЛЬ ── */}
           <div className={styles.divider} />
 
-          {/* ── ФОРМА ОБРАТНОЙ СВЯЗИ ── */}
           <div className={styles.formBlock}>
             <h3 className={styles.formHeading}>Оставить заявку</h3>
             <p className={styles.formSub}>

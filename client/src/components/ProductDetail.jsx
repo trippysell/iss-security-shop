@@ -1,28 +1,19 @@
 // ProductDetail — страница отдельного товара.
 //
-// useParams() — хук React Router, читает :id из URL (/product/3 → id = "3").
-// По этому id находим товар в массиве PRODUCTS из файла данных.
-//
-// Левая колонка: большое фото + 5 миниатюр (все с синей обводкой).
-// Правая колонка: название, текст вместо цены, описание, форма заявки.
+// Левая колонка: большое фото + миниатюры (все с синей обводкой).
+// Правая колонка: название, подсказка, описание, форма заявки.
 
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { PRODUCTS } from '../data/products'
 import styles from './ProductDetail.module.css'
-import { formatPhone, phoneKeyDown } from '../utils/phoneMask'
-
-const EMPTY = { full_name: '', phone: '', email: '' }
+import { phoneKeyDown } from '../utils/phoneMask'
+import { useContactForm } from '../hooks/useContactForm'
 
 export default function ProductDetail() {
-  // useParams читает параметры из URL.
-  // Если адрес /product/2, то params.id === "2"
   const { id } = useParams()
-
-  // Ищем товар в массиве. Number(id) превращает строку "2" в число 2.
   const product = PRODUCTS.find(p => p.id === Number(id))
 
-  // Если товар не найден — показываем заглушку
   if (!product) {
     return (
       <section className={styles.section}>
@@ -39,70 +30,23 @@ export default function ProductDetail() {
   return <ProductContent product={product} />
 }
 
-// Вынесли контент в отдельный компонент чтобы не усложнять ProductDetail
 function ProductContent({ product }) {
   const [activeThumb, setActiveThumb] = useState(0)
-  const [form,    setForm]    = useState(EMPTY)
-  const [consent, setConsent] = useState(false)
-  const [errors,  setErrors]  = useState({})
-  const [status,  setStatus]  = useState(null)
-  const [loading, setLoading] = useState(false)
-
-  function handleChange(e) {
-    const { name, value } = e.target
-    const processed = name === 'phone' ? formatPhone(value) : value
-    setForm(prev => ({ ...prev, [name]: processed }))
-    setErrors(prev => ({ ...prev, [name]: undefined }))
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!consent) {
-      setErrors({ consent: 'Необходимо дать согласие на обработку данных' })
-      return
-    }
-    setLoading(true)
-    setStatus(null)
-    try {
-      const res  = await fetch('/api/contacts', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...form, source: `Товар: ${product.title}` }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        const fieldErrors = {}
-        if (data.errors) {
-          data.errors.forEach(err => { fieldErrors[err.path] = err.msg })
-        }
-        setErrors(fieldErrors)
-        setStatus('error')
-        return
-      }
-      setForm(EMPTY)
-      setConsent(false)
-      setStatus('success')
-    } catch {
-      setErrors({ general: 'Не удалось отправить. Проверьте соединение с сервером.' })
-      setStatus('error')
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { form, consent, setConsent, errors, setErrors, status, loading, handleChange, handleSubmit } =
+    useContactForm(`Товар: ${product.title}`)
 
   return (
     <section className={styles.section}>
 
-      {/* Ссылка "назад в каталог" */}
       <Link to="/catalog" className={styles.backLink}>
         ← Вернуться в каталог
       </Link>
 
       <div className={styles.layout}>
 
+        {/* ГАЛЕРЕЯ */}
         <div className={styles.gallery}>
 
-          {/* Главное фото — показывает активный thumb */}
           {product.images?.[activeThumb]
             ? <img
                 src={product.images[activeThumb]}
@@ -112,7 +56,6 @@ function ProductContent({ product }) {
             : <div className={styles.mainPhoto} />
           }
 
-          {/* Миниатюры — только реальные фото, без заглушек */}
           {product.images && product.images.length > 1 && (
             <div className={styles.thumbs}>
               {product.images.map((src, i) => (
@@ -130,20 +73,15 @@ function ProductContent({ product }) {
 
         </div>
 
-        {/* ══════════════════════════════════════════
-            ПРАВАЯ КОЛОНКА — инфо + форма
-            ══════════════════════════════════════════ */}
+        {/* ПРАВАЯ КОЛОНКА — инфо + форма */}
         <div className={styles.info}>
 
-          {/* Название товара: Zapus Sans 32px bold */}
           <h1 className={styles.title}>{product.title}</h1>
 
-          {/* Вместо ценника: Zapus Sans 32px weight 400 */}
           <p className={styles.contactHint}>
             Для оформления товара оставьте ваши контактные данные
           </p>
 
-          {/* Описание товара: Jost 18px */}
           <div className={styles.descBlock}>
             <h3 className={styles.descHeading}>Информация</h3>
             {product.description.map((para, i) => (
@@ -151,7 +89,6 @@ function ProductContent({ product }) {
             ))}
           </div>
 
-          {/* ── ФОРМА ЗАЯВКИ ── */}
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
 
             <div className={styles.field}>

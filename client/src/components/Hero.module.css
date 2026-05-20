@@ -10,17 +10,6 @@
   margin: 0 auto;
 }
 
-.camLeft,
-.camRight {
-  width: 100%;
-  max-width: 220px;
-  opacity: 0.85;
-}
-
-.flipped {
-  transform: scaleX(-1);
-}
-
 .content {
   text-align: center;
   display: flex;
@@ -105,10 +94,6 @@
   }
   .title {
     font-size: 34px;
-  }
-  .camLeft,
-  .camRight {
-    display: none;
   }
   .cta {
     flex-direction: column;

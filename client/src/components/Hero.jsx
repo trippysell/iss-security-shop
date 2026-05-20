@@ -7,7 +7,6 @@
 
 import { useState } from 'react'
 import styles from './Hero.module.css'
-import heroImg from '../assets/hero.png'
 import { formatPhone, phoneKeyDown } from '../utils/phoneMask'
 
 export default function Hero({ onSubmit }) {
@@ -23,9 +22,6 @@ export default function Hero({ onSubmit }) {
 
   return (
     <section className={styles.hero}>
-
-      {/* Изображение камеры слева */}
-      {/* <img className={styles.camLeft} src={heroImg} alt="" aria-hidden="true" /> */}
 
       {/* Центральный контент */}
       <div className={styles.content}>
@@ -55,9 +51,6 @@ export default function Hero({ onSubmit }) {
           </button>
         </div>
       </div>
-
-      {/* Изображение камеры справа — зеркально отражено через CSS */}
-      {/* <img className={`${styles.camRight} ${styles.flipped}`} src={heroImg} alt="" aria-hidden="true" /> */}
 
     </section>
   )

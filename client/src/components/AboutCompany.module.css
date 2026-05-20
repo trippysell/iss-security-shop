@@ -84,38 +84,7 @@
 }
 
 /* ══════════════════════════════════════════════════════
-   БЛОК 4 — РЕАЛИЗОВАННЫЕ ПРОЕКТЫ: 3 фото
-   ══════════════════════════════════════════════════════ */
-.projectsSection {
-  padding-top: 0;
-}
-
-.projectsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.projectImgWrap {
-  overflow: hidden;
-  border: 1.5px solid #0000FE;
-}
-
-.projectImg {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.projectImgWrap:hover .projectImg {
-  transform: scale(1.04);
-}
-
-/* ══════════════════════════════════════════════════════
-   БЛОК 5 — СЕРТИФИКАТЫ: 3 фото + кнопка
+   БЛОК 4 — СЕРТИФИКАТЫ: 3 фото + кнопка
    ══════════════════════════════════════════════════════ */
 .certsGrid {
   display: grid;
@@ -207,10 +176,6 @@
   }
 
   .certsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .projectsGrid {
     grid-template-columns: 1fr;
   }
 }

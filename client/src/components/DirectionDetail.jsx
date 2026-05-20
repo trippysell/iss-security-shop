@@ -6,13 +6,11 @@
 //   3. Системы — сетка карточек с применяемым оборудованием
 //   4. CTA — форма заявки
 
-import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { DIRECTIONS } from '../data/directions'
 import styles from './DirectionDetail.module.css'
-import { formatPhone, phoneKeyDown } from '../utils/phoneMask'
-
-const EMPTY = { full_name: '', phone: '', email: '' }
+import { phoneKeyDown } from '../utils/phoneMask'
+import { useContactForm } from '../hooks/useContactForm'
 
 export default function DirectionDetail() {
   const { id } = useParams()
@@ -31,39 +29,8 @@ export default function DirectionDetail() {
 }
 
 function DirectionContent({ direction }) {
-  const [form,    setForm]    = useState(EMPTY)
-  const [consent, setConsent] = useState(false)
-  const [errors,  setErrors]  = useState({})
-  const [status,  setStatus]  = useState(null)
-  const [loading, setLoading] = useState(false)
-
-  function handleChange(e) {
-    const { name, value } = e.target
-    const processed = name === 'phone' ? formatPhone(value) : value
-    setForm(prev => ({ ...prev, [name]: processed }))
-    setErrors(prev => ({ ...prev, [name]: undefined }))
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!consent) { setErrors({ consent: 'Необходимо дать согласие' }); return }
-    setLoading(true); setStatus(null)
-    try {
-      const res  = await fetch('/api/contacts', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, source: `Направление: ${direction.title}` }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        const fe = {}
-        data.errors?.forEach(err => { fe[err.path] = err.msg })
-        setErrors(fe); setStatus('error'); return
-      }
-      setForm(EMPTY); setConsent(false); setStatus('success')
-    } catch {
-      setErrors({ general: 'Не удалось отправить. Проверьте соединение с сервером.' })
-    } finally { setLoading(false) }
-  }
+  const { form, consent, setConsent, errors, setErrors, status, loading, handleChange, handleSubmit } =
+    useContactForm(`Направление: ${direction.title}`)
 
   return (
     <>
