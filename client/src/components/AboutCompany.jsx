@@ -89,28 +89,6 @@ export default function AboutCompany() {
       <ValuesBlock />
 
       {/* ══════════════════════════════════════════════════
-          БЛОК 4 — РЕАЛИЗОВАННЫЕ ПРОЕКТЫ
-          3 фото выполненных работ в ряд
-          ══════════════════════════════════════════════════ */}
-      <section className={`${styles.section} ${styles.projectsSection}`}>
-
-        <h2 className={styles.heading}>Реализованные проекты</h2>
-
-        <div className={styles.projectsGrid}>
-          {[
-            { src: '/images/about-project1.jpg', alt: 'Монтаж камер видеонаблюдения на столбе' },
-            { src: '/images/about-project2.jpg', alt: 'Установка камеры Dahua на фасаде здания' },
-            { src: '/images/about-project3.jpg', alt: 'Система видеонаблюдения на уличном столбе' },
-          ].map((p, i) => (
-            <div key={i} className={styles.projectImgWrap}>
-              <img src={p.src} alt={p.alt} className={styles.projectImg} />
-            </div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* ══════════════════════════════════════════════════
           БЛОК 5 — ДОСТИЖЕНИЯ И СЕРТИФИКАТЫ
           3 фото сертификатов в ряд + кнопка
           ══════════════════════════════════════════════════ */}

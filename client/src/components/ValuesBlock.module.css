@@ -34,11 +34,13 @@
   align-items: center;
 }
 
-/* ── ФОТО-ЗАГЛУШКА ── */
+/* ── ФОТО ── */
 .photo {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #717171;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 /* ── ТЕКСТОВАЯ КОЛОНКА ── */

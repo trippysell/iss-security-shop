@@ -11,18 +11,24 @@ const VALUES = [
     num: '01',
     title: 'Честный проект',
     text: 'Не обещаем «всё видно», где объективно будут мёртвые зоны. Сразу показываем схему обзора и предлагаем варианты — добавить камеру или изменить угол.',
+    img: '/images/about-project1.jpg',
+    alt: 'Монтаж камер видеонаблюдения на столбе',
     reversed: false,
   },
   {
     num: '02',
     title: 'Работаем без скрытых платежей',
     text: 'Смета до начала работ — окончательная. Кабель, крепёж, настройка изначально включены в цену. Никаких доплат «по факту».',
+    img: '/images/about-project2.jpg',
+    alt: 'Установка камеры Dahua на фасаде здания',
     reversed: true,
   },
   {
     num: '03',
     title: 'Свои специалисты',
     text: 'Никаких фрилансеров и студентов на подработке. Проектирует, монтирует и обслуживает один и тот же штатный инженер — чтобы за результат было кому ответить.',
+    img: '/images/about-project3.jpg',
+    alt: 'Система видеонаблюдения на уличном столбе',
     reversed: false,
   },
 ]
@@ -49,12 +55,12 @@ export default function ValuesBlock() {
                   <p className={styles.desc}>{item.text}</p>
                 </div>
                 {/* ── ФОТО справа ── */}
-                <div className={styles.photo} />
+                <img src={item.img} alt={item.alt} className={styles.photo} />
               </>
             ) : (
               <>
                 {/* ── ФОТО слева ── */}
-                <div className={styles.photo} />
+                <img src={item.img} alt={item.alt} className={styles.photo} />
                 {/* ── ТЕКСТ справа ── */}
                 <div className={styles.content}>
                   <span className={styles.num}>{item.num}</span>
