@@ -20,9 +20,9 @@ export default defineConfig({
       output: {
         // Разбиваем вендорные зависимости на отдельные чанки —
         // браузер кэширует их независимо от кода приложения
-        manualChunks: {
-          'vendor-react':   ['react', 'react-dom', 'react-router-dom'],
-          'vendor-motion':  ['framer-motion'],
+        manualChunks(id) {
+          if (id.includes('framer-motion')) return 'vendor-motion'
+          if (id.includes('react-dom') || id.includes('react-router') || id.includes('/react/')) return 'vendor-react'
         },
       },
     },
