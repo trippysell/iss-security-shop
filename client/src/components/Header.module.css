@@ -66,6 +66,12 @@
   color: var(--color-accent);
 }
 
+.navLinkActive {
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 2px;
+}
+
 /* ══════════════════════════════════════════════════════
    КНОПКА-БУРГЕР (скрыта на десктопе)
    ══════════════════════════════════════════════════════ */
@@ -168,6 +174,10 @@
 .sideLink:hover {
   color: var(--color-accent);
   padding-left: 6px;
+}
+
+.sideLinkActive {
+  color: var(--color-accent);
 }
 
 /* ══════════════════════════════════════════════════════

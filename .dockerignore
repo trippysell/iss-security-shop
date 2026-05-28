@@ -1,0 +1,27 @@
+# Зависимости — устанавливаются внутри образа
+**/node_modules
+
+# Git
+.git
+.gitignore
+
+# Собранный фронт (пересобирается в Dockerfile)
+client/dist
+
+# Локальные env-файлы — на сервер передаются вручную
+server/.env
+server/.env.*
+.env
+.env.*
+
+# Логи
+*.log
+npm-debug.log*
+
+# Редакторы
+.DS_Store
+.vscode
+.idea
+
+# Claude
+.claude

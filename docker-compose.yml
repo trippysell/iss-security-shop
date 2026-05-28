@@ -1,0 +1,39 @@
+services:
+
+  # ── Node.js приложение ──────────────────────────────
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    # Берём все переменные из server/.env
+    env_file:
+      - ./server/.env
+    environment:
+      NODE_ENV: production
+      # Переопределяем хост БД — в Docker контейнер виден по имени сервиса "db"
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ── PostgreSQL ──────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: security_shop
+      POSTGRES_USER: postgres
+      # Пароль берётся из корневого .env (DB_PASSWORD=...)
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Данные БД сохраняются между перезапусками контейнера
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d security_shop"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

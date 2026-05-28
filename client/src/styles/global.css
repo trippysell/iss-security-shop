@@ -48,7 +48,7 @@
 
 /* CSS-переменные — цвета и отступы всего сайта */
 :root {
-  --color-primary: black;      /* тёмно-синий — основной цвет */
+  --color-primary: black;      /* основной цвет */
   --color-accent: #0000FE;       /* синий — акцент, кнопки */
   --color-accent-hover: #1447c0;
   --color-bg: #f8f9fa;           /* светлый фон */

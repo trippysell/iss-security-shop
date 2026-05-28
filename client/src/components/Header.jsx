@@ -8,7 +8,7 @@
 //   • Блокирует прокрутку страницы пока меню открыто.
 
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import styles from './Header.module.css'
 
@@ -58,13 +58,15 @@ export default function Header() {
         {/* Навигация — только на десктопе */}
         <nav className={styles.nav} aria-label="Основная навигация">
           {NAV_LINKS.map(link => (
-            <Link
+            <NavLink
               key={link.label}
               to={link.href}
-              className={styles.navLink}
+              className={({ isActive }) =>
+                isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
+              }
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -124,9 +126,14 @@ export default function Header() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 + i * 0.07, duration: 0.25 }}
               >
-                <Link to={link.href} className={styles.sideLink}>
+                <NavLink
+                  to={link.href}
+                  className={({ isActive }) =>
+                    isActive ? `${styles.sideLink} ${styles.sideLinkActive}` : styles.sideLink
+                  }
+                >
                   {link.label}
-                </Link>
+                </NavLink>
               </motion.div>
             ))}
 
