@@ -5,19 +5,26 @@ export default defineConfig({
   plugins: [react()],
 
   server: {
-    port: 5173, // порт, на котором будет работать React в режиме разработки
-
+    port: 5173,
     proxy: {
-      // Любой запрос начинающийся с /api будет перенаправлен на наш сервер
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
+      '/api':     { target: 'http://localhost:3000', changeOrigin: true },
+      '/uploads': { target: 'http://localhost:3000', changeOrigin: true },
+    },
+  },
+
+  build: {
+    // Предупреждение только для чанков > 600 КБ
+    chunkSizeWarningLimit: 600,
+
+    rollupOptions: {
+      output: {
+        // Разбиваем вендорные зависимости на отдельные чанки —
+        // браузер кэширует их независимо от кода приложения
+        manualChunks: {
+          'vendor-react':   ['react', 'react-dom', 'react-router-dom'],
+          'vendor-motion':  ['framer-motion'],
+        },
       },
-      // Запросы к загруженным файлам тоже идут на сервер
-      '/uploads': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      }
-    }
-  }
+    },
+  },
 })

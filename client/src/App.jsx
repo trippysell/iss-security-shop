@@ -1,8 +1,35 @@
 // App.jsx — маршрутизация сайта + анимация переходов между страницами.
 
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+
+import Header      from './components/Header'
+import Hero        from './components/Hero'
+import Advantages  from './components/Advantages'
+import Directions  from './components/Directions'
+import About       from './components/About'
+import ContactForm from './components/ContactForm'
+import Footer      from './components/Footer'
+
+// Ленивая загрузка страниц — каждая грузится только когда пользователь
+// переходит на неё. Уменьшает начальный бандл в ~3 раза.
+const CatalogPage      = lazy(() => import('./pages/CatalogPage'))
+const ProductPage      = lazy(() => import('./pages/ProductPage'))
+const AboutPage        = lazy(() => import('./pages/AboutPage'))
+const ContactsPage     = lazy(() => import('./pages/ContactsPage'))
+const CertificatesPage = lazy(() => import('./pages/CertificatesPage'))
+const DirectionPage    = lazy(() => import('./pages/DirectionPage'))
+
+// Заглушка пока страница подгружается
+function PageLoader() {
+  return (
+    <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: 40, height: 40, border: '3px solid #0000FE', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+      <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+    </div>
+  )
+}
 
 // Прокручивает страницу в самый верх при каждом переходе
 function ScrollToTop() {
@@ -13,22 +40,7 @@ function ScrollToTop() {
   return null
 }
 
-import Header      from './components/Header'
-import Hero        from './components/Hero'
-import Advantages  from './components/Advantages'
-import Directions  from './components/Directions'
-import About       from './components/About'
-import ContactForm from './components/ContactForm'
-import Footer      from './components/Footer'
-
-import CatalogPage      from './pages/CatalogPage'
-import ProductPage      from './pages/ProductPage'
-import AboutPage        from './pages/AboutPage'
-import ContactsPage     from './pages/ContactsPage'
-import CertificatesPage from './pages/CertificatesPage'
-import DirectionPage    from './pages/DirectionPage'
-
-//ОБЁРТКА АНИМАЦИИ СТРАНИЦЫ 
+// Обёртка анимации страницы
 function PageTransition({ children }) {
   return (
     <motion.div
@@ -44,7 +56,6 @@ function PageTransition({ children }) {
 
 // ── ГЛАВНАЯ СТРАНИЦА ──────────────────────────────────
 function HomePage() {
-  // heroPhone — номер из секции Hero, передаётся в форму
   const [heroPhone, setHeroPhone] = useState('')
 
   function handleHeroSubmit(phone) {
@@ -67,46 +78,46 @@ function HomePage() {
   )
 }
 
-// ── КОРНЕВОЙ КОМПОНЕНТ: маршруты + переходы ──────────
+// ── КОРНЕВОЙ КОМПОНЕНТ ────────────────────────────────
 function App() {
-  // useLocation даёт текущий URL — AnimatePresence следит за его изменениями
   const location = useLocation()
 
   return (
-    // mode="wait" — сначала уходит старая страница, потом появляется новая
     <AnimatePresence mode="wait">
       <ScrollToTop />
-      <Routes location={location} key={location.pathname}>
+      <Suspense fallback={<PageLoader />}>
+        <Routes location={location} key={location.pathname}>
 
-        <Route path="/" element={
-          <PageTransition><HomePage /></PageTransition>
-        } />
+          <Route path="/" element={
+            <PageTransition><HomePage /></PageTransition>
+          } />
 
-        <Route path="/catalog" element={
-          <PageTransition><CatalogPage /></PageTransition>
-        } />
+          <Route path="/catalog" element={
+            <PageTransition><CatalogPage /></PageTransition>
+          } />
 
-        <Route path="/product/:id" element={
-          <PageTransition><ProductPage /></PageTransition>
-        } />
+          <Route path="/product/:id" element={
+            <PageTransition><ProductPage /></PageTransition>
+          } />
 
-        <Route path="/about" element={
-          <PageTransition><AboutPage /></PageTransition>
-        } />
+          <Route path="/about" element={
+            <PageTransition><AboutPage /></PageTransition>
+          } />
 
-        <Route path="/contacts" element={
-          <PageTransition><ContactsPage /></PageTransition>
-        } />
+          <Route path="/contacts" element={
+            <PageTransition><ContactsPage /></PageTransition>
+          } />
 
-        <Route path="/certificates" element={
-          <PageTransition><CertificatesPage /></PageTransition>
-        } />
+          <Route path="/certificates" element={
+            <PageTransition><CertificatesPage /></PageTransition>
+          } />
 
-        <Route path="/direction/:id" element={
-          <PageTransition><DirectionPage /></PageTransition>
-        } />
+          <Route path="/direction/:id" element={
+            <PageTransition><DirectionPage /></PageTransition>
+          } />
 
-      </Routes>
+        </Routes>
+      </Suspense>
     </AnimatePresence>
   )
 }

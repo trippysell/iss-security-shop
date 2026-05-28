@@ -2,6 +2,7 @@
 import 'dotenv/config'
 
 import express         from 'express'
+import compression     from 'compression'
 import cookieParser    from 'cookie-parser'
 import cors            from 'cors'
 import helmet          from 'helmet'
@@ -21,6 +22,9 @@ const PORT = process.env.PORT || 3000
 const __filename = fileURLToPath(import.meta.url)
 const __dirname  = path.dirname(__filename)
 
+
+// Gzip-сжатие всех ответов — HTML/CSS/JS становится в 3-5 раз меньше
+app.use(compression())
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -108,9 +112,20 @@ app.get('/api/health', (req, res) => {
 // ──────────────────────────────────────────────────────
 if (process.env.NODE_ENV === 'production') {
   const distPath = path.join(__dirname, '../../client/dist')
-  app.use(express.static(distPath))
+  // Кэш на 1 год для хэшированных ассетов (JS/CSS/изображения)
+  app.use(express.static(distPath, {
+    maxAge: '1y',
+    immutable: true,
+    setHeaders(res, filePath) {
+      // index.html не кэшируем — браузер должен видеть свежую версию
+      if (filePath.endsWith('index.html')) {
+        res.setHeader('Cache-Control', 'no-cache')
+      }
+    },
+  }))
   // Все не-API маршруты → React Router
   app.get('/{*path}', (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache')
     res.sendFile(path.join(distPath, 'index.html'))
   })
 }

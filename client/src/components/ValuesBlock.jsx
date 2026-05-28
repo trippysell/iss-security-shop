@@ -55,12 +55,12 @@ export default function ValuesBlock() {
                   <p className={styles.desc}>{item.text}</p>
                 </div>
                 {/* ── ФОТО справа ── */}
-                <img src={item.img} alt={item.alt} className={styles.photo} />
+                <img src={item.img} alt={item.alt} loading="lazy" className={styles.photo} />
               </>
             ) : (
               <>
                 {/* ── ФОТО слева ── */}
-                <img src={item.img} alt={item.alt} className={styles.photo} />
+                <img src={item.img} alt={item.alt} loading="lazy" className={styles.photo} />
                 {/* ── ТЕКСТ справа ── */}
                 <div className={styles.content}>
                   <span className={styles.num}>{item.num}</span>

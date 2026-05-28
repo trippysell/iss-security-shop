@@ -27,6 +27,7 @@ export default function AboutCompany() {
           <img
             src="/images/about-main.jpg"
             alt="Объект компании ИСС"
+            loading="lazy"
             className={styles.storyPhoto}
           />
 
@@ -104,7 +105,7 @@ export default function AboutCompany() {
             { src: '/images/cert3.jpg', alt: 'ISO 9001:2015 — Менеджмент качества' },
           ].map((cert, i) => (
             <div key={i} className={styles.certPhotoWrap}>
-              <img src={cert.src} alt={cert.alt} className={styles.certPhoto} />
+              <img src={cert.src} alt={cert.alt} loading="lazy" className={styles.certPhoto} />
             </div>
           ))}
         </div>

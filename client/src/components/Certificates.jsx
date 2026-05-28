@@ -79,7 +79,7 @@ export default function Certificates() {
 
             {/* Фото сертификата с синей обводкой */}
             <div className={styles.imgWrap}>
-              <img src={cert.img} alt={cert.title} className={styles.img} />
+              <img src={cert.img} alt={cert.title} loading="lazy" className={styles.img} />
             </div>
 
             {/* Информация о сертификате */}

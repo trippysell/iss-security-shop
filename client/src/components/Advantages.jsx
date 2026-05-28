@@ -86,6 +86,7 @@ export default function Advantages({ items = DEFAULT_ITEMS, heading = DEFAULT_HE
             <img
               src={item.img}
               alt={item.alt}
+              loading="lazy"
               className={`${styles.photo} ${item.reversed ? styles.photoRight : styles.photoLeft}`}
               style={{ top: photoTop }}
             />
