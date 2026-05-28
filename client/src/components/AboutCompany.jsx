@@ -25,7 +25,7 @@ export default function AboutCompany() {
 
           {/* Главное фото компании */}
           <img
-            src="/images/about-main.jpg"
+            src="/images/about-main.webp"
             alt="Объект компании ИСС"
             loading="lazy"
             className={styles.storyPhoto}
