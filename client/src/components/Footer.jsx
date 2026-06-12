@@ -20,6 +20,7 @@ export default function Footer() {
             <Link to="/about">О компании</Link>
             <Link to="/certificates">Сертификаты</Link>
             <Link to="/contacts">Контакты</Link>
+            <Link to="/privacy">Политика конфиденциальности</Link>
           </nav>
           <nav className={styles.nav}>
             <a href="tel:+71231231212">+7 346 753-16-73</a>

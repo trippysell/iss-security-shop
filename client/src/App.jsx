@@ -20,6 +20,7 @@ const AboutPage        = lazy(() => import('./pages/AboutPage'))
 const ContactsPage     = lazy(() => import('./pages/ContactsPage'))
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage'))
 const DirectionPage    = lazy(() => import('./pages/DirectionPage'))
+const PrivacyPage      = lazy(() => import('./pages/PrivacyPage'))
 
 // Заглушка пока страница подгружается
 function PageLoader() {
@@ -114,6 +115,10 @@ function App() {
 
           <Route path="/direction/:id" element={
             <PageTransition><DirectionPage /></PageTransition>
+          } />
+
+          <Route path="/privacy" element={
+            <PageTransition><PrivacyPage /></PageTransition>
           } />
 
         </Routes>

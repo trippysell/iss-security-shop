@@ -5,6 +5,7 @@
 
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+
 import { PRODUCTS } from '../data/products'
 import styles from './ProductDetail.module.css'
 import { phoneKeyDown } from '../utils/phoneMask'
@@ -127,7 +128,7 @@ function ProductContent({ product }) {
                   setErrors(prev => ({ ...prev, consent: undefined }))
                 }}
               />
-              <span>Согласие на обработку персональных данных</span>
+              <span>Согласен с <Link to="/privacy" style={{ color: 'var(--color-accent)', textDecoration: 'underline' }}>политикой конфиденциальности</Link></span>
             </label>
             {errors.consent && <p className={styles.fieldError}>{errors.consent}</p>}
             {errors.general && <p className={styles.fieldError}>{errors.general}</p>}

@@ -2,6 +2,7 @@
 // Поля: ФИО, телефон, email + чекбокс согласия.
 
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import styles from './ContactForm.module.css'
 import { phoneKeyDown } from '../utils/phoneMask'
 import { useContactForm } from '../hooks/useContactForm'
@@ -71,7 +72,7 @@ export default function ContactForm({ prefilledPhone = '' }) {
                 setErrors(prev => ({ ...prev, consent: undefined }))
               }}
             />
-            <span>Согласие на обработку персональных данных</span>
+            <span>Согласен с <Link to="/privacy" className={styles.privacyLink}>политикой конфиденциальности</Link></span>
           </label>
           {errors.consent && <p className={styles.fieldError}>{errors.consent}</p>}
           {errors.general && <p className={styles.fieldError}>{errors.general}</p>}

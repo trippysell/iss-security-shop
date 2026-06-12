@@ -7,6 +7,7 @@
 // Яндекс.Карта встраивается через <iframe> — без установки пакетов,
 // карта полностью интерактивна (можно двигать, зумить, выбирать места).
 
+import { Link } from 'react-router-dom'
 import styles from './Contacts.module.css'
 import { phoneKeyDown } from '../utils/phoneMask'
 import { useContactForm } from '../hooks/useContactForm'
@@ -130,7 +131,7 @@ export default function Contacts() {
                     setErrors(prev => ({ ...prev, consent: undefined }))
                   }}
                 />
-                <span>Согласие на обработку персональных данных</span>
+                <span>Согласен с <Link to="/privacy" style={{ color: 'var(--color-accent)', textDecoration: 'underline' }}>политикой конфиденциальности</Link></span>
               </label>
               {errors.consent && <p className={styles.fieldError}>{errors.consent}</p>}
               {errors.general && <p className={styles.fieldError}>{errors.general}</p>}

@@ -119,6 +119,11 @@
   accent-color: var(--color-accent);
 }
 
+.privacyLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
 .success {
   font-size: 0.95rem;
   font-family: var(--font-secondary);
