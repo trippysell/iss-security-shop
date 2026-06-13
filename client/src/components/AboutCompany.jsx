@@ -95,7 +95,7 @@ export default function AboutCompany() {
           ══════════════════════════════════════════════════ */}
       <section className={`${styles.section} ${styles.certsSection}`}>
 
-        <h2 className={styles.heading}>Достижения и сертификаты</h2>
+        <h2 className={styles.heading}>Сертификаты и лицензии</h2>
 
         {/* Три реальных фото сертификатов */}
         <div className={styles.certsGrid}>
