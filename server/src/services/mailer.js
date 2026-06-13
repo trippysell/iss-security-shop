@@ -27,7 +27,7 @@ export async function sendDailyDigest(contacts, dateLabel) {
       <td style="padding:10px 14px;border-bottom:1px solid #eee;">${c.email || '—'}</td>
       <td style="padding:10px 14px;border-bottom:1px solid #eee;color:#555;">${c.source || '—'}</td>
       <td style="padding:10px 14px;border-bottom:1px solid #eee;color:#888;font-size:13px;">
-        ${new Date(c.created_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+        ${new Date(c.created_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yekaterinburg' })}
       </td>
     </tr>
   `).join('')
@@ -51,7 +51,7 @@ export async function sendDailyDigest(contacts, dateLabel) {
         <tbody>${rows}</tbody>
       </table>
       <p style="margin:24px 0 0;font-size:13px;color:#aaa;">
-        Сформировано автоматически — ${new Date().toLocaleString('ru-RU')}
+        Сформировано автоматически — ${new Date().toLocaleString('ru-RU', { timeZone: 'Asia/Yekaterinburg' })}
       </p>
     </body></html>
   `
@@ -75,6 +75,7 @@ export async function sendNewContactNotification(contact) {
   const time = new Date(contact.created_at).toLocaleString('ru-RU', {
     day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
+    timeZone: 'Asia/Yekaterinburg',
   })
 
   const html = `

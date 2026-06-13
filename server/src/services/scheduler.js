@@ -17,6 +17,7 @@ function formatDate(date) {
     day:   '2-digit',
     month: '2-digit',
     year:  'numeric',
+    timeZone: 'Asia/Yekaterinburg',
   })
 }
 
@@ -25,7 +26,7 @@ async function runDailyDigest() {
   const now = new Date()
   const dateLabel = formatDate(now)
 
-  console.log(`⏰ Запуск дневного дайджеста [${now.toLocaleString('ru-RU')}]`)
+  console.log(`⏰ Запуск дневного дайджеста [${now.toLocaleString('ru-RU', { timeZone: 'Asia/Yekaterinburg' })}]`)
 
   try {
     // Выбираем все заявки созданные сегодня (с 00:00:00 до конца дня)
