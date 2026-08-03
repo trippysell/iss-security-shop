@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "iss-security-shop-1a5g-git-main-trippythak1d1s-projects.vercel.app" }
+    { "source": "/api/:path*", "destination": "https://iss-security-shop.vercel.app" }
   ]
 }
