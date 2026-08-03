@@ -38,6 +38,27 @@
   row-gap: 48px;
 }
 
+/* ── ЗАГЛУШКА (нет документов от заказчика) ── */
+.placeholder {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  border: 1.5px dashed #0000FE;
+  text-align: center;
+  font-family: var(--font-secondary);
+  color: #555;
+  line-height: 1.6;
+}
+
+.placeholder p + p {
+  margin-top: 12px;
+}
+
+.placeholder a {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
 /* ── КАРТОЧКА ── */
 .card {
   display: flex;

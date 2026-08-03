@@ -6,7 +6,6 @@ import compression     from 'compression'
 import cookieParser    from 'cookie-parser'
 import cors            from 'cors'
 import helmet          from 'helmet'
-import nodemailer      from 'nodemailer'
 import path            from 'path'
 import { fileURLToPath } from 'url'
 
@@ -30,7 +29,9 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc:  ["'self'"],
-      scriptSrc:   ["'self'", "'unsafe-inline'"],
+      // В index.html нет инлайн-скриптов (только <script type="module" src="...">) —
+      // 'unsafe-inline' здесь не нужен и только ослабляет защиту от XSS.
+      scriptSrc:   ["'self'"],
       styleSrc:    ["'self'", "'unsafe-inline'"],
       imgSrc:      ["'self'", 'data:', 'https:', 'blob:'],
       fontSrc:     ["'self'", 'data:'],
@@ -51,56 +52,33 @@ app.use(cors({
 
 app.use(express.json())
 app.use(cookieParser())
-app.use('/uploads', express.static(path.join(__dirname, '../../uploads')))
 
 // ──────────────────────────────────────────────────────
 // РОУТЫ
 // ──────────────────────────────────────────────────────
 app.use('/api/contacts', contactsRoutes)
 
-// ── Диагностика SMTP: http://localhost:3000/api/mail-check ──
-app.get('/api/mail-check', async (req, res) => {
-  const info = {
-    MAIL_HOST: process.env.MAIL_HOST || '❌ не задан',
-    MAIL_PORT: process.env.MAIL_PORT || '❌ не задан',
-    MAIL_USER: process.env.MAIL_USER || '❌ не задан',
-    MAIL_PASS: process.env.MAIL_PASS
-      ? `✅ задан (${process.env.MAIL_PASS.length} символов)`
-      : '❌ не задан',
-    MAIL_TO: process.env.MAIL_TO || '❌ не задан',
-  }
-  try {
-    const t = nodemailer.createTransport({
-      host:   process.env.MAIL_HOST,
-      port:   parseInt(process.env.MAIL_PORT) || 465,
-      secure: (parseInt(process.env.MAIL_PORT) || 465) === 465,
-      auth:   { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
-    })
-    await t.verify()
-    res.json({ ok: true, message: 'SMTP подключён успешно ✅', config: info })
-  } catch (err) {
-    res.status(500).json({ ok: false, error: err.message, config: info })
-  }
-})
-
-// ── Тестовый дайджест: http://localhost:3000/api/test-digest ──
-app.get('/api/test-digest', async (req, res) => {
-  try {
-    const result = await dbQuery(`
-      SELECT id, full_name, phone, email, created_at
-      FROM contacts
-      WHERE created_at >= CURRENT_DATE
-      ORDER BY created_at ASC
-    `)
-    const dateLabel = new Date().toLocaleDateString('ru-RU', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-    })
-    await sendDailyDigest(result.rows, dateLabel)
-    res.json({ ok: true, sent: result.rows.length, to: process.env.MAIL_TO })
-  } catch (err) {
-    res.status(500).json({ ok: false, error: err.message })
-  }
-})
+// ── Тестовый дайджест (только для локальной разработки — не доступен на проде) ──
+// http://localhost:3000/api/test-digest
+if (process.env.NODE_ENV !== 'production') {
+  app.get('/api/test-digest', async (req, res) => {
+    try {
+      const result = await dbQuery(`
+        SELECT id, full_name, phone, email, created_at
+        FROM contacts
+        WHERE created_at >= CURRENT_DATE
+        ORDER BY created_at ASC
+      `)
+      const dateLabel = new Date().toLocaleDateString('ru-RU', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+      })
+      await sendDailyDigest(result.rows, dateLabel)
+      res.json({ ok: true, sent: result.rows.length, to: process.env.MAIL_TO })
+    } catch (err) {
+      res.status(500).json({ ok: false, error: err.message })
+    }
+  })
+}
 
 // ── Проверка сервера ──
 app.get('/api/health', (req, res) => {

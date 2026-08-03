@@ -1,9 +1,20 @@
 import { Router } from 'express'
+import rateLimit from 'express-rate-limit'
 import { body, validationResult } from 'express-validator'
 import { query } from '../db/query.js'
 import { sendNewContactNotification } from '../services/mailer.js'
 
 const router = Router()
+
+// Публичная форма без капчи — ограничиваем частоту, иначе можно спамить
+// email-уведомления (расход лимита Resend) и засорять таблицу contacts.
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { errors: [{ msg: 'Слишком много заявок с этого адреса. Попробуйте позже.' }] },
+})
 
 const validate = [
   body('full_name')
@@ -29,7 +40,7 @@ const validate = [
 ]
 
 // POST /api/contacts — сохранить заявку
-router.post('/', validate, async (req, res) => {
+router.post('/', contactLimiter, validate, async (req, res) => {
   const errors = validationResult(req)
   if (!errors.isEmpty()) {
     return res.status(422).json({ errors: errors.array() })

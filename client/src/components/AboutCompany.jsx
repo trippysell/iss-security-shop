@@ -97,18 +97,13 @@ export default function AboutCompany() {
 
         <h2 className={styles.heading}>Сертификаты и лицензии</h2>
 
-        {/* Три реальных фото сертификатов */}
-        <div className={styles.certsGrid}>
-          {[
-            { src: '/images/cert1.jpg', alt: 'Сертификат пожарной безопасности МЧС' },
-            { src: '/images/cert2.jpg', alt: 'Сертификат технических средств охраны МВД' },
-            { src: '/images/cert3.jpg', alt: 'ISO 9001:2015 — Менеджмент качества' },
-          ].map((cert, i) => (
-            <div key={i} className={styles.certPhotoWrap}>
-              <img src={cert.src} alt={cert.alt} loading="lazy" className={styles.certPhoto} />
-            </div>
-          ))}
-        </div>
+        {/* ЗАГЛУШКА: реальные фото сертификатов ещё не получены от заказчика — */}
+        {/* см. также client/src/components/Certificates.jsx. Как появятся сканы, */}
+        {/* можно вернуть сюда грид из 3 фото по тому же принципу. */}
+        <p className={styles.certsPlaceholder}>
+          Компания имеет все необходимые допуски и лицензии для работы с объектами
+          любой сложности — полный список с документами доступен на странице сертификатов.
+        </p>
 
         {/* Кнопка ведёт на отдельную страницу сертификатов */}
         <div className={styles.certsBtnWrap}>

@@ -4,15 +4,15 @@ services:
   app:
     build: .
     restart: unless-stopped
-    ports:
-      - "3000:3000"
-    # Берём все переменные из server/.env
+    # Порт наружу не публикуем — трафик заходит через Caddy (сервис ниже).
+    expose:
+      - "3000"
     env_file:
-      - ./server/.env
+      - ./.env
     environment:
-      NODE_ENV: production
-      # Переопределяем хост БД — в Docker контейнер виден по имени сервиса "db"
+      # В Docker контейнер БД виден по имени сервиса "db", не localhost
       DB_HOST: db
+      DB_PORT: 5432
     depends_on:
       db:
         condition: service_healthy
@@ -22,18 +22,35 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: security_shop
-      POSTGRES_USER: postgres
-      # Пароль берётся из корневого .env (DB_PASSWORD=...)
+      POSTGRES_DB: ${DB_NAME:-security_shop}
+      POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       # Данные БД сохраняются между перезапусками контейнера
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d security_shop"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-security_shop}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  # ── Caddy — реверс-прокси с автоматическим HTTPS (Let's Encrypt) ──
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN:-iss86.ru}
+    depends_on:
+      - app
+
 volumes:
   postgres_data:
+  caddy_data:
+  caddy_config:

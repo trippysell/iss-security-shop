@@ -16,7 +16,7 @@ export default function PrivacyPage() {
             <h2>1. Общие положения</h2>
             <p>
               Настоящая Политика конфиденциальности определяет порядок обработки персональных
-              данных пользователей сайта <strong>iss-86.ru</strong>, принадлежащего ООО
+              данных пользователей сайта <strong>iss86.ru</strong>, принадлежащего ООО
               «Интеллектуальные Системы Безопасности» (далее — Оператор).
             </p>
             <p>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
               <li><strong>Наименование:</strong> ООО «Интеллектуальные Системы Безопасности»</li>
               <li><strong>Адрес:</strong> ХМАО-ЮГРА, г. Советский, ул. Югорская 19</li>
               <li><strong>Телефон:</strong> +7 346 753-16-73</li>
-              <li><strong>Email:</strong> info@iss-86.ru</li>
+              <li><strong>Email:</strong> info@iss86.ru</li>
             </ul>
           </section>
 
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
             </ul>
             <p>
               Для реализации прав направьте запрос на email:{' '}
-              <a href="mailto:info@iss-86.ru">info@iss-86.ru</a>
+              <a href="mailto:info@iss86.ru">info@iss86.ru</a>
             </p>
           </section>
 
