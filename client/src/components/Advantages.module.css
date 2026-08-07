@@ -1,8 +1,7 @@
 /* ══════════════════════════════════════════════════════
-   СЕКЦИЯ
-   Высота задаётся через inline style из JSX (масштабируется).
+   МАКЕТНАЯ РАСКЛАДКА — только для экранов от 1920px и выше.
+   Высота задаётся через inline style из JSX (фиксированная, 1850px).
    position: relative — точка отсчёта для абсолютных детей.
-   overflow: hidden убран, чтобы не обрезать контент на узких экранах.
    ══════════════════════════════════════════════════════ */
 .section {
   position: relative;
@@ -16,24 +15,17 @@
   left: 0;
   right: 0;
   text-align: center;
-  /* Масштабируется от 28px (900px экран) до 52px (1920px экран) */
-  font-size: clamp(28px, 2.708vw, 52px);
+  font-size: 52px;
   font-weight: 700;
   font-family: var(--font-main);
   color: #000;
 }
 
-/* ══════════════════════════════════════════════════════
-   ФОТО-ЗАГЛУШКА
-   Все px-значения пропорциональны базе 1920px.
-   clamp(min, preferred_vw, max)
-   ══════════════════════════════════════════════════════ */
+/* ── ФОТО ── */
 .photo {
   position: absolute;
-  /* 560/1920*100 = 29.17vw */
-  width: clamp(260px, 29.17vw, 560px);
-  /* 640/1920*100 = 33.33vw */
-  height: clamp(300px, 33.33vw, 640px);
+  width: 560px;
+  height: 640px;
   object-fit: cover;
   object-position: center;
   z-index: 1;
@@ -41,22 +33,18 @@
 
 /* Items 01 и 03 — фото у ЛЕВОГО края */
 .photoLeft {
-  /* 100/1920*100 = 5.208vw */
-  left: clamp(20px, 5.208vw, 100px);
+  left: 100px;
 }
 
 /* Item 02 — фото у ПРАВОГО края */
 .photoRight {
-  right: clamp(20px, 5.208vw, 100px);
+  right: 100px;
 }
 
-/* ══════════════════════════════════════════════════════
-   БОЛЬШАЯ ЦИФРА
-   ══════════════════════════════════════════════════════ */
+/* ── БОЛЬШАЯ ЦИФРА ── */
 .num {
   position: absolute;
-  /* 276/1920*100 = 14.375vw */
-  font-size: clamp(120px, 14.375vw, 276px);
+  font-size: 276px;
   font-weight: 700;
   font-family: var(--font-main);
   color: var(--color-accent);
@@ -67,23 +55,18 @@
 
 /* Items 01 и 03 — цифра справа от фото (частично на нём) */
 .numLeft {
-  /* 580/1920*100 = 30.208vw */
-  left: clamp(260px, 30.208vw, 580px);
+  left: 580px;
 }
 
 /* Item 02 — зеркально */
 .numRight {
-  right: clamp(260px, 30.208vw, 580px);
+  right: 580px;
 }
 
-/* ══════════════════════════════════════════════════════
-   ТЕКСТОВЫЙ БЛОК
-   Горизонтальная позиция = 680px (100+560+20) от края
-   ══════════════════════════════════════════════════════ */
+/* ── ТЕКСТОВЫЙ БЛОК ── */
 .textBlock {
   position: absolute;
-  /* 560/1920*100 = 29.17vw — текст той же ширины что и фото */
-  max-width: clamp(260px, 29.17vw, 560px);
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -91,20 +74,18 @@
 
 /* Items 01 и 03 */
 .textLeft {
-  /* 680/1920*100 = 35.417vw */
-  left: clamp(300px, 35.417vw, 680px);
+  left: 680px;
 }
 
 /* Item 02 — текст слева от фото, выровнен вправо */
 .textRight {
-  right: clamp(300px, 35.417vw, 680px);
+  right: 680px;
   text-align: right;
 }
 
 /* ── ЗАГОЛОВОК элемента ── */
 .title {
-  /* 32/1920*100 = 1.667vw */
-  font-size: clamp(18px, 1.667vw, 32px);
+  font-size: 32px;
   font-weight: 700;
   font-family: var(--font-main);
   color: #000;
@@ -113,88 +94,139 @@
 
 /* ── ОПИСАНИЕ ── */
 .desc {
-  /* 18/1920*100 = 0.9375vw */
-  font-size: clamp(14px, 0.9375vw, 18px);
+  font-size: 18px;
   font-family: var(--font-secondary);
   color: #000;
   line-height: 1.6;
 }
 
+
 /* ══════════════════════════════════════════════════════
-   МОБИЛЬНАЯ ВЕРСИЯ < 900px
-   Убираем absolute, строим вертикальный поток
+   GRID-РАСКЛАДКА — ниже 1920px.
+   Копия логики блока "Наши принципы" (ValuesBlock) со страницы "О компании".
    ══════════════════════════════════════════════════════ */
-@media (max-width: 900px) {
-  .section {
-    height: auto !important;   /* перебиваем inline style */
-    padding: 60px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 60px;
-  }
+.gridSection {
+  padding: 90px 100px;
+  background: #fff;
+}
 
-  .heading {
-    position: static;
-    font-size: 32px;
-    margin-bottom: 8px;
-  }
+.gridHeading {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  margin-bottom: 80px;
+}
 
-  .photo,
-  .photoLeft,
-  .photoRight,
-  .num,
-  .numLeft,
-  .numRight,
-  .textBlock,
-  .textLeft,
-  .textRight {
-    position: static;
-    left: auto;
-    right: auto;
-    top: auto;
-  }
+.gridList {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+}
 
-  .photo {
-    width: 100%;
-    height: 260px;
-  }
+.gridItem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
 
-  .num {
-    font-size: 120px;
-    display: block;
-  }
+.gridPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 
-  .textRight {
-    text-align: left;
-  }
+.gridContent {
+  display: flex;
+  flex-direction: column;
+}
 
-  .textBlock {
-    max-width: 100%;
-  }
+.gridNum {
+  display: block;
+  font-size: 160px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: var(--color-accent);
+  line-height: 0.85;
+  margin-bottom: 16px;
+  user-select: none;
+}
 
-  .title {
-    font-size: 22px;
-  }
+.gridTitle {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: #000;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
 
-  .desc {
-    font-size: 16px;
+.gridDesc {
+  font-size: 24px;
+  font-family: var(--font-secondary);
+  color: #000;
+  line-height: 1.7;
+}
+
+/* ── ПЛАНШЕТ ── */
+@media (max-width: 1024px) {
+  .gridSection {
+    padding: 60px 60px;
   }
 }
 
-/* ══════════════════════════════════════════════════════
-   МОБИЛЬНЫЙ < 520px
-   ══════════════════════════════════════════════════════ */
-@media (max-width: 520px) {
-  .section {
-    padding: 40px 20px;
-    gap: 48px;
+@media (max-width: 900px) {
+  .gridSection {
+    padding: 0 40px 60px;
   }
 
-  .photo {
-    height: 200px;
+  .gridHeading {
+    font-size: 40px;
+    margin-bottom: 56px;
   }
 
-  .num {
-    font-size: 90px;
+  .gridList {
+    gap: 60px;
+  }
+
+  /* Одна колонка: фото сверху, текст снизу */
+  .gridItem {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* На мобиле reversed — текст всё равно идёт ПОСЛЕ фото */
+  .gridItem > .gridContent:first-child {
+    order: 2;
+  }
+  .gridItem > .gridPhoto:last-child {
+    order: 1;
+  }
+
+  .gridNum {
+    font-size: 100px;
+  }
+}
+
+/* ── МОБИЛЬНЫЙ ── */
+@media (max-width: 480px) {
+  .gridSection {
+    padding: 0 20px 40px;
+  }
+
+  .gridHeading {
+    font-size: 32px;
+  }
+
+  .gridNum {
+    font-size: 80px;
+  }
+
+  .gridTitle {
+    font-size: 24px;
   }
 }

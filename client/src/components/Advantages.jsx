@@ -1,13 +1,13 @@
 // Advantages — блок с большими цифрами и фото.
 //
-// Расчёт позиций (от левого края секции, база — 1920px ширина):
+// От 1920px и выше — точная макетная раскладка (position: absolute):
 //   Фото:    left=100px,  width=560px, height=640px
 //   Цифра:   left=580px   (перекрывает фото на 80px), top = photoTop - 115
 //   Текст:   left=680px   (20px от края фото), top = photoTop + 484
 //   Item 02 — зеркально через right
 //
-// На экранах < 1920px всё масштабируется пропорционально через scale-коэффициент.
-// Мобильная раскладка (< 900px) переключается в поток через CSS.
+// Ниже 1920px — обычная grid-раскладка (фото/текст 50/50, без absolute),
+// та же, что в блоке "Наши принципы" на странице "О компании" (ValuesBlock).
 
 import { useState, useEffect } from 'react'
 import styles from './Advantages.module.css'
@@ -41,44 +41,70 @@ const DEFAULT_ITEMS = [
 
 const DEFAULT_HEADING = 'Преимущества Компании'
 
-// Базовые Y-позиции верхнего края фото (рассчитаны под 1920px)
+// Y-позиции верхнего края фото и высота секции — рассчитаны под 1920px,
+// фиксированные (макет показывается только на экранах от этой ширины и выше).
 const BASE_PHOTO_TOPS = [240, 620, 1010]
-// Базовая высота секции под 1920px
 const BASE_HEIGHT = 1850
-
-// Вычисляем scale-коэффициент: 1.0 при 1920px, меньше на узких экранах.
-// Ниже 900px CSS переключает в мобильный поток, поэтому clamp(900, w, 1920).
-function calcScale(w) {
-  return Math.min(1, Math.max(900, w) / 1920)
-}
+const MOCKUP_MIN_WIDTH = 1920
 
 export default function Advantages({ items = DEFAULT_ITEMS, heading = DEFAULT_HEADING }) {
-  const [scale, setScale] = useState(() => calcScale(window.innerWidth))
+  const [isMockup, setIsMockup] = useState(() => window.innerWidth >= MOCKUP_MIN_WIDTH)
 
   useEffect(() => {
     function onResize() {
-      setScale(calcScale(window.innerWidth))
+      setIsMockup(window.innerWidth >= MOCKUP_MIN_WIDTH)
     }
     window.addEventListener('resize', onResize, { passive: true })
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Масштабируем высоту секции пропорционально
-  const sectionHeight = Math.round(BASE_HEIGHT * scale)
+  // ── Ниже 1920px: обычная grid-раскладка, как ValuesBlock на "О компании" ──
+  if (!isMockup) {
+    return (
+      <section className={styles.gridSection}>
+        <h2 className={styles.gridHeading}>{heading}</h2>
 
+        <div className={styles.gridList}>
+          {items.map(item => (
+            <div key={item.num} className={styles.gridItem}>
+
+              {item.reversed ? (
+                <>
+                  <div className={styles.gridContent}>
+                    <span className={styles.gridNum}>{item.num}</span>
+                    <h3 className={styles.gridTitle}>{item.title}</h3>
+                    <p className={styles.gridDesc}>{item.text}</p>
+                  </div>
+                  <img src={item.img} alt={item.alt} loading="lazy" className={styles.gridPhoto} />
+                </>
+              ) : (
+                <>
+                  <img src={item.img} alt={item.alt} loading="lazy" className={styles.gridPhoto} />
+                  <div className={styles.gridContent}>
+                    <span className={styles.gridNum}>{item.num}</span>
+                    <h3 className={styles.gridTitle}>{item.title}</h3>
+                    <p className={styles.gridDesc}>{item.text}</p>
+                  </div>
+                </>
+              )}
+
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  // ── От 1920px: точная макетная раскладка ──
   return (
-    <section
-      className={styles.section}
-      style={{ height: sectionHeight }}
-    >
+    <section className={styles.section} style={{ height: BASE_HEIGHT }}>
 
       <h2 className={styles.heading}>{heading}</h2>
 
       {items.map((item, i) => {
-        // Все вертикальные позиции масштабируются вместе с scale
-        const photoTop = Math.round(BASE_PHOTO_TOPS[i] * scale)
-        const numTop   = photoTop - Math.round(115 * scale)
-        const textTop  = photoTop + Math.round(484 * scale)
+        const photoTop = BASE_PHOTO_TOPS[i]
+        const numTop   = photoTop - 115
+        const textTop  = photoTop + 484
 
         return (
           <div key={item.num}>
