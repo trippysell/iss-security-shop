@@ -18,6 +18,11 @@ import { sendDailyDigest }                           from './services/mailer.js'
 const app  = express()
 const PORT = process.env.PORT || 3000
 
+// За приложением стоит Caddy (реверс-прокси) — без этого Express видит
+// внутренний IP Caddy вместо реального IP посетителя, и rate-limit на
+// /api/contacts считается общим на всех сразу, а не по IP каждого отдельно.
+app.set('trust proxy', 1)
+
 const __filename = fileURLToPath(import.meta.url)
 const __dirname  = path.dirname(__filename)
 
@@ -41,11 +46,18 @@ app.use(helmet({
   },
 }))
 
+// Куки на сервере нигде не читаются и не устанавливаются (cookie-parser
+// подключён, но не используется) — credentials здесь не нужны в принципе.
+// origin: true отражал бы обратно ЛЮБОЙ Origin — в проде фронт и бэк и так
+// на одном домене, поэтому явный allow-list безопаснее permissive-варианта.
+const allowedOrigins = process.env.DOMAIN
+  ? [`https://${process.env.DOMAIN}`, `https://www.${process.env.DOMAIN}`]
+  : []
+
 app.use(cors({
   origin: process.env.NODE_ENV === 'production'
-    ? true   // в продакшене фронт и бэк на одном домене — CORS не нужен
+    ? allowedOrigins
     : 'http://localhost:5173',
-  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type'],
 }))

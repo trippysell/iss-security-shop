@@ -5,6 +5,7 @@ client/dist/
 dist/
 .env
 server/.env
+docker-compose.override.yml
 *.log
 uploads/
 .DS_Store

@@ -34,6 +34,10 @@ COPY --from=client-builder /build/client/dist ./client/dist
 
 WORKDIR /app/server
 
+# node:20-alpine уже содержит непривилегированного пользователя "node" —
+# без этого процесс внутри контейнера работал бы от root.
+USER node
+
 EXPOSE 3000
 
 CMD ["node", "src/index.js"]
