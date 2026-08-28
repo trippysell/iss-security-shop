@@ -46,7 +46,7 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     environment:
-      DOMAIN: ${DOMAIN:-iss86.ru}
+      DOMAIN: ${DOMAIN:-iss-86.ru}
     depends_on:
       - app
 

@@ -11,5 +11,5 @@
 # нужен собственный сертификат и на iss86.com — уберите редирект и добавьте
 # отдельный блок reverse_proxy как выше.
 iss86.com, www.iss86.com {
-	redir https://iss86.ru{uri} permanent
+	redir https://iss-86.ru{uri} permanent
 }
