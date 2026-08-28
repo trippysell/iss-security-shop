@@ -155,6 +155,9 @@ export async function sendNewContactNotification(contact) {
     text:    `Новая заявка:\n\nИмя: ${contact.full_name}\nТелефон: ${contact.phone}\nEmail: ${contact.email || '—'}\nИсточник: ${contact.source || '—'}\nВремя: ${time}`,
     html,
   })
-
-  console.log(`🔔 Уведомление о заявке #${contact.id} отправлено → ${TO}`)
+  if (result.error) {
+    console.error(`⚠️ Resend вернул ошибку: ${result.error.message}`)
+  } else {
+    console.log(`🔔 Уведомление о заявке #${contact.id} отправлено → ${TO}, id письма: ${result.data?.id}`)
+  }
 }
