@@ -148,7 +148,7 @@ export async function sendNewContactNotification(contact) {
     </body></html>
   `
 
-  await sendWithRetry({
+  const result = await sendWithRetry({
     from:    FROM,
     to:      TO,
     subject: `🔔 Новая заявка — ${contact.full_name}`,
