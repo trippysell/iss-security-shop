@@ -218,3 +218,4 @@ Caddyfile настроен на домены проекта и автомати�
 ## Лицензия
 
 Учебный проект, созданный в рамках дипломной работы.
+сайт доступен: https://iss-security-shop-mag8b2lmx-trippythak1d1s-projects.vercel.app/
