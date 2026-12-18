@@ -30,7 +30,7 @@ export function useContactForm(source) {
     setLoading(true)
     setStatus(null)
     try {
-      const res  = await fetch('/api/contacts', {
+      const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/contacts`, ... {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ ...form, source }),
